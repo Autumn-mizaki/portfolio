@@ -12,16 +12,44 @@ const socialSlug = { github: 'github', twitter: 'x', facebook: 'facebook', insta
 function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
-  const sendMail = (e) => {
-    e.preventDefault()
+  const openMailClient = () => {
     const subject = encodeURIComponent(`Portfolio message from ${form.name || 'someone'}`)
     const body = encodeURIComponent(
       `${form.message}\n\n— ${form.name}${form.email ? ` (${form.email})` : ''}`
     )
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+  }
+
+  const sendMessage = async (e) => {
+    e.preventDefault()
+
+    // No Formspree ID configured yet — fall back to opening the visitor's
+    // mail client, same as before.
+    if (!profile.formspreeId) {
+      openMailClient()
+      return
+    }
+
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formspree.io/f/${profile.formspreeId}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(e.target),
+      })
+      if (res.ok) {
+        setStatus('sent')
+        setForm({ name: '', email: '', message: '' })
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   const copyEmail = async () => {
@@ -45,12 +73,13 @@ function Contact() {
         Let's work together
       </motion.h2>
       <motion.p className="section-lead" variants={riseItem} initial="hidden" whileInView="show" viewport={{ once: true }}>
-        Have a project, a role, or just a question? Send me a message — the form opens
-        your email app with everything filled in.
+        {profile.formspreeId
+          ? "Have a project, a role, or just a question? Send me a message below."
+          : 'Have a project, a role, or just a question? Send me a message — the form opens your email app with everything filled in.'}
       </motion.p>
 
       <div className="contact-grid">
-        <motion.form className="contact-form" onSubmit={sendMail} variants={riseItem} initial="hidden" whileInView="show" viewport={{ once: true }}>
+        <motion.form className="contact-form" onSubmit={sendMessage} variants={riseItem} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <label className="field">
             <span className="field-label mono">name</span>
             <input name="name" value={form.name} onChange={update} required placeholder="Your name" />
@@ -63,7 +92,18 @@ function Contact() {
             <span className="field-label mono">message</span>
             <textarea name="message" value={form.message} onChange={update} required rows={5} placeholder="What's on your mind?" />
           </label>
-          <button type="submit" className="btn btn-accent">Send message →</button>
+          <button type="submit" className="btn btn-accent" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending…' : 'Send message →'}
+          </button>
+          {status === 'sent' && (
+            <p className="form-status form-status-ok mono">Message sent — thanks! I'll get back to you soon.</p>
+          )}
+          {status === 'error' && (
+            <p className="form-status form-status-error mono">
+              Something went wrong. Try again, or email me directly at{' '}
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+            </p>
+          )}
         </motion.form>
 
         <motion.aside className="contact-side" variants={riseItem} initial="hidden" whileInView="show" viewport={{ once: true }}>

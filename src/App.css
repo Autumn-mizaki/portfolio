@@ -675,6 +675,10 @@
   align-items: start;
 }
 .contact-form { display: flex; flex-direction: column; gap: 16px; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.form-status { font-size: 13px; margin-top: -4px; }
+.form-status-ok { color: var(--accent); }
+.form-status-error { color: var(--pink); }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field-label {
   color: var(--text-muted);

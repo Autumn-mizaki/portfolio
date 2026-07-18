@@ -9,6 +9,13 @@ const profile = {
   location: 'Central Luzon State University, Philippines',
   email: 'erin.kim.dungo9@gmail.com',
 
+  // Contact form delivery. Sign up free at https://formspree.io, create a
+  // form, and paste its ID here (the part after /f/ in your form's endpoint
+  // URL, e.g. 'xyzabcd'). Until this is set, the contact form falls back to
+  // opening the visitor's email app instead (mailto) — which requires them to
+  // have one configured, so real inbox delivery via Formspree is recommended.
+  formspreeId: '',
+
   // Assets you drop into /public and replace later:
   photo: '/photo.jpg', // your normal photo (placeholder shown until added)
   resume: '/resume.pdf', // one-page CV (stub until added)

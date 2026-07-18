@@ -48,22 +48,6 @@ const projects = [
     links: { live: '', repo: '' },
   },
   {
-    id: 'game',
-    title: 'Browser Game',
-    role: 'Solo build — in progress',
-    scope: 'Canvas / JavaScript game (planned)',
-    problem:
-      'I want to learn game loops, input handling, and simple physics by building a small playable browser game.',
-    solution:
-      'Planned as a lightweight canvas game that runs entirely in the browser — no install, just play.',
-    results: 'In progress — check back soon.',
-    tags: ['Canvas', 'JavaScript', 'Game'],
-    type: 'soon',
-    frame: 'browser',
-    embedSrc: '',
-    links: { live: '', repo: '' },
-  },
-  {
     id: 'gym-tracker',
     title: 'GymTracker (Mobile)',
     role: 'Solo build — in progress',
