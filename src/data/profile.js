@@ -3,7 +3,6 @@
 
 const profile = {
   name: 'Erin Kim P. Dungo',
-  pronouns: 'they/them', // <-- set your pronouns
   niche: 'App & Web Developer',
   tagline:
     'I build web and mobile apps end-to-end — and let you try them right here in the browser.',
