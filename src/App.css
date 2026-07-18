@@ -267,6 +267,10 @@
 
 .tile-contact {
   grid-area: contact;
+  /* .tile-link is absolutely positioned, so it can't contribute height to the
+     grid row on its own — pin a min-height so the row grows to fit the
+     heading + copy + button instead of clipping them at 1-row breakpoints. */
+  min-height: 190px;
   background:
     radial-gradient(120% 120% at 100% 0%, rgba(255, 121, 198, 0.18), transparent 60%),
     var(--surface);
