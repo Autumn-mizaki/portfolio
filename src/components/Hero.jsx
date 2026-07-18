@@ -6,6 +6,16 @@ import profile from '../data/profile'
 const roleWords = ['web apps', 'mobile apps', 'games', 'tools', 'calculators']
 const stack = ['JavaScript', 'React', 'React Native', 'HTML/CSS', 'Vite', 'Java', 'Networking']
 
+const svg = (paths) => (
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    {paths}
+  </svg>
+)
+const IconPlay = () => svg(<polygon points="6 4 20 12 6 20 6 4" />)
+const IconGrid = () => svg(<><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>)
+const IconUser = () => svg(<><circle cx="12" cy="8" r="4" /><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" /></>)
+const IconMail = () => svg(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>)
+
 // Rotating word used in the "currently building" tile.
 function RotatingWord() {
   const [i, setI] = useState(0)
@@ -53,7 +63,6 @@ function Hero() {
       <motion.div className="bento" variants={container} initial="hidden" animate="show">
         {/* Intro */}
         <motion.div className="tile tile-intro" variants={tileIn} whileHover={liftSoft}>
-          <span className="tile-wave">👋</span>
           <p className="intro-hi mono">hi, i'm</p>
           <h1 className="intro-name">{profile.name}</h1>
           <p className="intro-role">{profile.niche}</p>
@@ -64,7 +73,7 @@ function Hero() {
         {/* Playground CTA */}
         <motion.div className="tile tile-play" variants={tileIn} whileHover={lift} whileTap={{ scale: 0.98 }}>
           <Link to="/playground" className="tile-link">
-            <span className="tile-emoji">🚀</span>
+            <span className="tile-emoji"><IconPlay /></span>
             <div>
               <h3>Playground</h3>
               <p>Run my apps live, right in your browser</p>
@@ -82,7 +91,7 @@ function Hero() {
         {/* Projects */}
         <motion.div className="tile tile-projects" variants={tileIn} whileHover={lift} whileTap={{ scale: 0.98 }}>
           <Link to="/projects" className="tile-link">
-            <span className="tile-emoji">🧩</span>
+            <span className="tile-emoji"><IconGrid /></span>
             <h3>Projects</h3>
             <span className="tile-arrow">→</span>
           </Link>
@@ -91,7 +100,7 @@ function Hero() {
         {/* About */}
         <motion.div className="tile tile-about" variants={tileIn} whileHover={lift} whileTap={{ scale: 0.98 }}>
           <Link to="/about" className="tile-link">
-            <span className="tile-emoji">🧑‍💻</span>
+            <span className="tile-emoji"><IconUser /></span>
             <h3>About</h3>
             <span className="tile-arrow">→</span>
           </Link>
@@ -107,15 +116,14 @@ function Hero() {
             dragElastic={0.6}
             whileTap={{ scale: 1.25 }}
             whileDrag={{ rotate: 12 }}
-          >
-            🎮
-          </motion.span>
+            aria-hidden="true"
+          />
         </motion.div>
 
         {/* Contact */}
         <motion.div className="tile tile-contact" variants={tileIn} whileHover={liftSoft} whileTap={{ scale: 0.99 }}>
           <Link to="/contact" className="tile-link tile-link-col">
-            <span className="tile-emoji">✉️</span>
+            <span className="tile-emoji"><IconMail /></span>
             <h3>Let's work together</h3>
             <p>Have a project or role in mind? Say hi.</p>
             <span className="tile-cta-fake btn btn-ghost">Get in touch →</span>

@@ -60,7 +60,7 @@ function Playground() {
                 </div>
                 <p>{p.solution}</p>
                 {p.mobileOnly && (
-                  <span className="playground-badge mono">📱 mobile app — runs on a phone</span>
+                  <span className="playground-badge mono">mobile app — runs on a phone</span>
                 )}
                 <div className="project-tags">
                   {p.tags.map((t) => (

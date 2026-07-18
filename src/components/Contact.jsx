@@ -65,7 +65,7 @@ function Contact() {
             <span className="field-label mono">email me directly</span>
             <button className="contact-email mono" onClick={copyEmail} title="Copy email">
               {profile.email}
-              <span className="contact-copy">{copied ? '✓ copied' : 'copy'}</span>
+              <span className="contact-copy">{copied ? 'copied!' : 'copy'}</span>
             </button>
           </div>
 
@@ -83,7 +83,7 @@ function Contact() {
             </div>
           )}
 
-          <p className="contact-location mono">📍 {profile.location}</p>
+          <p className="contact-location mono">{profile.location}</p>
         </motion.aside>
       </div>
     </section>
