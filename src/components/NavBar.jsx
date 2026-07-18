@@ -31,36 +31,41 @@ function NavBar() {
     .join('')
 
   return (
-    <header className="navbar">
-      <NavLink to="/" className="nav-brand mono" aria-label="Home">
-        <span className="nav-brand-mark">{initials}</span>
-        <span className="nav-brand-dot" />
-      </NavLink>
+    <>
+      <header className="navbar">
+        <NavLink to="/" className="nav-brand mono" aria-label="Home">
+          <span className="nav-brand-mark">{initials}</span>
+          <span className="nav-brand-dot" />
+        </NavLink>
 
-      <nav className="nav-links" aria-label="Primary">
-        {links.map((l) => (
-          <NavLink
-            key={l.to}
-            to={l.to}
-            end={l.end}
-            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-          >
-            {l.label}
-          </NavLink>
-        ))}
-      </nav>
+        <nav className="nav-links" aria-label="Primary">
+          {links.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.end}
+              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            >
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
 
-      <button
-        className={`nav-toggle${open ? ' open' : ''}`}
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Close menu' : 'Open menu'}
-        aria-expanded={open}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
+        <button
+          className={`nav-toggle${open ? ' open' : ''}`}
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </header>
 
+      {/* Rendered as a sibling of <header>, not a child — header's
+          backdrop-filter would otherwise become the containing block for this
+          fixed-position panel and collapse its height. */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -86,7 +91,7 @@ function NavBar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   )
 }
 

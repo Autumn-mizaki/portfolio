@@ -7,7 +7,7 @@ import { riseItem } from './motionPresets'
 // Maps a profile.socials key to a brand slug in icons/brandPaths.js.
 // LinkedIn has no available mark (simple-icons doesn't ship one) — its link
 // falls back to a plain external-link icon rather than a fake logo.
-const socialSlug = { github: 'github', twitter: 'x' }
+const socialSlug = { github: 'github', twitter: 'x', facebook: 'facebook', instagram: 'instagram' }
 
 function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })

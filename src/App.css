@@ -155,14 +155,14 @@
   top: var(--nav-h);
   left: 0;
   right: 0;
-  background: rgba(33, 34, 44, 0.97);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  bottom: 0;
+  background: var(--bg-2);
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   padding: 12px;
-  z-index: 49;
+  z-index: 100;
+  isolation: isolate;
 }
 .nav-mobile-link {
   color: var(--text-muted);
