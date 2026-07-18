@@ -1,44 +1,34 @@
-import BackHome from './BackHome'
-
+import { motion } from 'motion/react'
+import projects from '../data/projects'
+import ProjectCard from './ProjectCard'
+import { staggerContainer, riseItem } from './motionPresets'
 
 function Projects() {
-  const projects = [
-    {
-      name: 'Project One',
-      status: 'online',
-      desc: 'Short description of this project goes here.',
-    },
-    {
-      name: 'Project Two',
-      status: 'online',
-      desc: 'Short description of this project goes here.',
-    },
-    {
-      name: 'Project Three',
-      status: 'in progress',
-      desc: 'Short description of this project goes here.',
-    },
-  ]
-
   return (
-    <section>
-        <BackHome />
-      <p className="eyebrow">02. projects</p>
-      <h2>Things I've built</h2>
+    <section className="section-page">
+      <motion.p className="eyebrow" variants={riseItem} initial="hidden" whileInView="show" viewport={{ once: true }}>
+        02. projects
+      </motion.p>
+      <motion.h2 className="section-title" variants={riseItem} initial="hidden" whileInView="show" viewport={{ once: true }}>
+        Things I've built
+      </motion.h2>
+      <motion.p className="section-lead" variants={riseItem} initial="hidden" whileInView="show" viewport={{ once: true }}>
+        A focused set of projects — what the problem was, what I built, and where it
+        landed. The live ones are playable on the{' '}
+        <a href="/playground">Playground</a>.
+      </motion.p>
 
-      <div className="project-list">
+      <motion.div
+        className="project-grid"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.1 }}
+      >
         {projects.map((p) => (
-          <div className="project-card" key={p.name}>
-            <div className="project-header">
-              <h3>{p.name}</h3>
-              <span className={`status ${p.status === 'online' ? 'status-on' : 'status-progress'}`}>
-                ● {p.status}
-              </span>
-            </div>
-            <p>{p.desc}</p>
-          </div>
+          <ProjectCard key={p.id} project={p} />
         ))}
-      </div>
+      </motion.div>
     </section>
   )
 }

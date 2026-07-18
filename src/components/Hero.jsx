@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
+import { motion } from 'motion/react'
+import profile from '../data/profile'
 
 function Hero() {
   const navigate = useNavigate()
@@ -14,12 +16,20 @@ function Hero() {
       i++
       if (i === fullText.length) {
         clearInterval(typing)
-        setTimeout(() => setShowContent(true), 300)
+        setTimeout(() => setShowContent(true), 250)
       }
     }, 80)
-
     return () => clearInterval(typing)
   }, [])
+
+  const container = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.12 } },
+  }
+  const item = {
+    hidden: { opacity: 0, y: 16 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+  }
 
   return (
     <section className="hero">
@@ -28,12 +38,35 @@ function Hero() {
         <span className="cursor">|</span>
       </p>
 
-      <div className={`hero-content ${showContent ? 'show' : ''}`}>
-        <h1>Erin Kim P. Dungo</h1>
-        <h2>BSIT Student — Network Engineering</h2>
-        <h2>Networking student building apps, cabling designs, and the occasional FPS game.</h2>
+      <motion.div
+        className="hero-content"
+        variants={container}
+        initial="hidden"
+        animate={showContent ? 'show' : 'hidden'}
+      >
+        <motion.p variants={item} className="hero-kicker mono">
+          {profile.niche} · <span className="hero-pronouns">{profile.pronouns}</span>
+        </motion.p>
+        <motion.h1 variants={item}>{profile.name}</motion.h1>
+        <motion.p variants={item} className="hero-tagline">
+          {profile.tagline}
+        </motion.p>
 
-        <svg className="network-diagram" viewBox="0 0 700 300" overflow="visible">
+        <motion.div variants={item} className="hero-cta">
+          <Link to="/playground" className="btn btn-accent">
+            Try my apps live →
+          </Link>
+          <Link to="/projects" className="btn btn-ghost">
+            View projects
+          </Link>
+        </motion.div>
+
+        <motion.svg
+          variants={item}
+          className="network-diagram"
+          viewBox="0 0 700 300"
+          overflow="visible"
+        >
           <line x1="350" y1="150" x2="140" y2="70" className="link" />
           <line x1="350" y1="150" x2="560" y2="70" className="link" />
           <line x1="350" y1="150" x2="140" y2="230" className="link" />
@@ -62,16 +95,16 @@ function Hero() {
             <circle cx="560" cy="70" r="9" />
             <text x="560" y="40">Projects</text>
           </g>
-          <g className="node" onClick={() => navigate('/skills')}>
+          <g className="node" onClick={() => navigate('/playground')}>
             <circle cx="140" cy="230" r="9" />
-            <text x="140" y="272">Skills</text>
+            <text x="140" y="272">Playground</text>
           </g>
           <g className="node" onClick={() => navigate('/contact')}>
             <circle cx="560" cy="230" r="9" />
             <text x="560" y="272">Contact</text>
           </g>
-        </svg>
-      </div>
+        </motion.svg>
+      </motion.div>
     </section>
   )
 }
