@@ -5,7 +5,8 @@ import { riseItem } from './motionPresets'
 
 function Playground() {
   const live = projects.filter((p) => p.type === 'live')
-  const soon = projects.filter((p) => p.type !== 'live')
+  const soon = projects.filter((p) => p.type !== 'live' && p.type !== 'download')
+  const downloadable = projects.filter((p) => p.type === 'download')
 
   return (
     <section className="section-page">
@@ -38,6 +39,45 @@ function Playground() {
           </motion.div>
         ))}
       </div>
+
+      {downloadable.length > 0 && (
+        <>
+          <motion.h3 className="playground-soon-title" variants={riseItem} initial="hidden" whileInView="show" viewport={{ once: true }}>
+            Download &amp; try
+          </motion.h3>
+          <div className="playground-soon-grid">
+            {downloadable.map((p) => (
+              <motion.div
+                className="playground-soon-card"
+                key={p.id}
+                variants={riseItem}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+              >
+                <div className="project-header">
+                  <h4>{p.title}</h4>
+                  <span className="status status-download">● downloadable</span>
+                </div>
+                <p>{p.solution}</p>
+                {p.mobileOnly && (
+                  <span className="playground-badge mono">mobile app — runs on a phone</span>
+                )}
+                <div className="project-tags">
+                  {p.tags.map((t) => (
+                    <span className="skill-tag" key={t}>{t}</span>
+                  ))}
+                </div>
+                {p.downloadUrl && (
+                  <a className="btn btn-accent" href={p.downloadUrl} target="_blank" rel="noreferrer">
+                    Download →
+                  </a>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </>
+      )}
 
       {soon.length > 0 && (
         <>

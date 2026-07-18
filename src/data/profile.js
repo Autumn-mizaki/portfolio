@@ -14,7 +14,7 @@ const profile = {
   // URL, e.g. 'xyzabcd'). Until this is set, the contact form falls back to
   // opening the visitor's email app instead (mailto) — which requires them to
   // have one configured, so real inbox delivery via Formspree is recommended.
-  formspreeId: '',
+  formspreeId: 'xvzeakak',
 
   // Assets you drop into /public and replace later:
   photo: '/photo.jpg', // your normal photo (placeholder shown until added)

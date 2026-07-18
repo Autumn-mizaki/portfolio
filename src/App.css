@@ -464,6 +464,7 @@
 .status { font-family: 'JetBrains Mono', monospace; font-size: 12px; white-space: nowrap; }
 .status-on { color: var(--accent); }
 .status-progress { color: var(--blue); }
+.status-download { color: var(--pink); }
 
 /* ============================================================
    Playground + DeviceFrame
@@ -491,6 +492,7 @@
   padding: 20px;
 }
 .playground-soon-card p { color: var(--text-muted); font-size: 14px; margin-top: 10px; }
+.playground-soon-card .btn { margin-top: 14px; }
 .playground-badge {
   display: inline-block;
   margin-top: 12px;

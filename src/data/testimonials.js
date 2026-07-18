@@ -25,16 +25,14 @@ export const testimonials = [
 export const certifications = [
   {
     id: 'c1',
-    title: 'Add your certification or award',
-    issuer: 'Issuing organization',
+    title: 'Google Agile Essentials',
+    issuer: 'Google',
     year: '2026',
-    sample: true,
   },
   {
     id: 'c2',
-    title: 'Course / bootcamp / competition',
-    issuer: 'Where it is from',
-    year: '2025',
-    sample: true,
+    title: 'Getting Started with Cisco Packet Tracer',
+    issuer: 'Cisco Networking Academy',
+    year: '2026',
   },
 ]

@@ -4,13 +4,19 @@ import { riseItem, hoverLift } from './motionPresets'
 
 // A single case-study card used on the Projects page.
 // `type: 'live'` gets an accent status + a "Try it live" link to the Playground.
+// `type: 'download'` gets a status + a "Download" link (native apps, can't embed).
 // `type: 'soon'` renders dimmed with a dashed border.
 function ProjectCard({ project }) {
   const isLive = project.type === 'live'
+  const isDownload = project.type === 'download'
+  const isSoon = !isLive && !isDownload
+
+  const statusClass = isLive ? 'status-on' : isDownload ? 'status-download' : 'status-progress'
+  const statusLabel = isLive ? 'live' : isDownload ? 'downloadable' : 'in progress'
 
   return (
     <motion.article
-      className={`project-card${isLive ? '' : ' is-soon'}`}
+      className={`project-card${isSoon ? ' is-soon' : ''}`}
       variants={riseItem}
       initial="rest"
       whileHover="hover"
@@ -19,9 +25,7 @@ function ProjectCard({ project }) {
       <motion.div variants={hoverLift} className="project-card-inner">
         <div className="project-header">
           <h3>{project.title}</h3>
-          <span className={`status ${isLive ? 'status-on' : 'status-progress'}`}>
-            ● {isLive ? 'live' : 'in progress'}
-          </span>
+          <span className={`status ${statusClass}`}>● {statusLabel}</span>
         </div>
 
         <p className="project-meta mono">
@@ -55,12 +59,17 @@ function ProjectCard({ project }) {
               Try it live →
             </Link>
           )}
+          {isDownload && project.downloadUrl && (
+            <a className="btn btn-accent" href={project.downloadUrl} target="_blank" rel="noreferrer">
+              Download →
+            </a>
+          )}
           {project.links?.repo && (
             <a className="btn btn-ghost" href={project.links.repo} target="_blank" rel="noreferrer">
               GitHub
             </a>
           )}
-          {!isLive && !project.links?.repo && (
+          {isSoon && !project.links?.repo && (
             <span className="project-soon-note mono">coming soon</span>
           )}
         </div>

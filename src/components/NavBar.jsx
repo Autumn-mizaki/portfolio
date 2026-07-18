@@ -8,7 +8,7 @@ const links = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
   { to: '/playground', label: 'Playground' },
-  { to: '/testimonials', label: 'Reviews' },
+  { to: '/testimonials', label: 'Recognition' },
   { to: '/contact', label: 'Contact' },
 ]
 

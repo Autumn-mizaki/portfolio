@@ -1,12 +1,15 @@
 // Single source of truth for both the Projects (case-study) page and the
 // Playground (live-embed) page.
 //
-// To turn a "soon" card into a live, playable demo later:
-//   1. Build/copy the app's static files into  public/demos/<id>/
-//   2. Set  type: 'live'  and  embedSrc: '/demos/<id>/index.html'
-//      (point at index.html explicitly — a bare directory URL gets caught by the
-//       SPA router and would load this site instead of the demo)
-//   3. Fill in the case-study fields (problem/solution/results) with real info.
+// `type` is one of:
+//   'live'     — runs in-browser. Requires `embedSrc` pointing at
+//                /demos/<id>/index.html (build/copy the static files into
+//                public/demos/<id>/ first — point at index.html explicitly,
+//                a bare directory URL gets caught by the SPA router and
+//                loads this site instead of the demo).
+//   'download' — a native app that can't run in a browser iframe. Requires
+//                `downloadUrl` (an EAS build page, APK link, or store listing).
+//   'soon'     — not built/shippable yet, no link.
 //
 // `frame` controls the DeviceFrame chrome shape: 'browser' or 'phone'.
 
@@ -48,21 +51,37 @@ const projects = [
     links: { live: '', repo: '' },
   },
   {
-    id: 'gym-tracker',
-    title: 'GymTracker (Mobile)',
+    id: 'game',
+    title: 'Browser Game',
     role: 'Solo build — in progress',
-    scope: 'React Native / Expo mobile app',
+    scope: 'Canvas / JavaScript game (planned)',
+    problem:
+      'I want to learn game loops, input handling, and simple physics by building a small playable browser game.',
+    solution:
+      'Planned as a lightweight canvas game that runs entirely in the browser — no install, just play.',
+    results: 'In progress — check back soon.',
+    tags: ['Canvas', 'JavaScript', 'Game'],
+    type: 'soon',
+    frame: 'browser',
+    embedSrc: '',
+    links: { live: '', repo: '' },
+  },
+  {
+    id: 'gym-tracker',
+    title: 'GymTracker',
+    role: 'Solo build — mobile app',
+    scope: 'React Native / Expo, Android',
     problem:
       'I train regularly and wanted a simple app to log workouts, track progress, and stay consistent.',
     solution:
-      'A React Native (Expo) mobile app for logging exercises and sets. Because it is a native mobile app, it runs on a phone rather than in a browser frame.',
+      'A React Native (Expo) app for logging exercises and sets, with local storage so your history is always on-device.',
     results:
-      'In progress. Mobile-only, so the Playground shows it as a described project rather than a live in-browser embed.',
-    tags: ['React Native', 'Expo', 'Mobile'],
-    type: 'soon',
+      'Downloadable as an Android build — it is a native app, so it installs on your phone rather than running in a browser frame.',
+    tags: ['React Native', 'Expo', 'Android'],
+    type: 'download',
     frame: 'phone',
-    embedSrc: '',
     mobileOnly: true,
+    downloadUrl: 'https://expo.dev/accounts/alyazzxd/projects/GymTracker/builds/c6e1d079-f7c5-4725-bb4a-6c0926834c4b',
     links: { live: '', repo: '' },
   },
 ]
