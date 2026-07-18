@@ -197,7 +197,7 @@
   grid-template-areas:
     "intro intro play    play"
     "intro intro role    projects"
-    "about sticker contact contact"
+    "about about contact contact"
     "skills skills contact contact";
 }
 
@@ -289,29 +289,6 @@
   color: var(--accent);
   font-weight: 600;
 }
-
-/* Sticker (draggable) tile */
-.tile-sticker {
-  grid-area: sticker;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: grab;
-  overflow: visible; /* let the sticker be dragged outside the tile */
-}
-.sticker {
-  position: relative;
-  z-index: 3;
-  align-self: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  background: linear-gradient(135deg, var(--pink), var(--blue));
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
-  cursor: grab;
-  user-select: none;
-}
-.sticker:active { cursor: grabbing; }
 
 /* Skills marquee tile */
 .tile-skills {
@@ -797,7 +774,7 @@
       "intro intro"
       "play play"
       "role projects"
-      "about sticker"
+      "about about"
       "contact contact"
       "skills skills";
   }
@@ -820,7 +797,6 @@
       "role"
       "projects"
       "about"
-      "sticker"
       "contact"
       "skills";
   }

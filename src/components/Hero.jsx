@@ -106,20 +106,6 @@ function Hero() {
           </Link>
         </motion.div>
 
-        {/* Draggable sticker */}
-        <motion.div className="tile tile-sticker" variants={tileIn}>
-          <span className="tile-label mono">drag me</span>
-          <motion.span
-            className="sticker"
-            drag
-            dragSnapToOrigin
-            dragElastic={0.6}
-            whileTap={{ scale: 1.25 }}
-            whileDrag={{ rotate: 12 }}
-            aria-hidden="true"
-          />
-        </motion.div>
-
         {/* Contact */}
         <motion.div className="tile tile-contact" variants={tileIn} whileHover={liftSoft} whileTap={{ scale: 0.99 }}>
           <Link to="/contact" className="tile-link tile-link-col">
