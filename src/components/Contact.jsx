@@ -1,7 +1,13 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import profile from '../data/profile'
+import BrandIcon from './icons/BrandIcon'
 import { riseItem } from './motionPresets'
+
+// Maps a profile.socials key to a brand slug in icons/brandPaths.js.
+// LinkedIn has no available mark (simple-icons doesn't ship one) — its link
+// falls back to a plain external-link icon rather than a fake logo.
+const socialSlug = { github: 'github', twitter: 'x' }
 
 function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
@@ -75,7 +81,15 @@ function Contact() {
               <div className="social-links">
                 {socials.map(([key, url]) => (
                   <a key={key} className="social-link" href={url} target="_blank" rel="noreferrer">
-                    <svg width="18" height="18" aria-hidden="true"><use href={`/icons.svg#${key === 'twitter' ? 'x' : key}-icon`} /></svg>
+                    {socialSlug[key] ? (
+                      <BrandIcon slug={socialSlug[key]} size={18} />
+                    ) : (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    )}
                     <span>{key}</span>
                   </a>
                 ))}

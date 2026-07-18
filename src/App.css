@@ -307,6 +307,9 @@
 }
 .tile-skills:hover .marquee-track { animation-play-state: paused; }
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   color: var(--text-muted);
@@ -330,6 +333,9 @@
   margin: 10px 0 4px;
 }
 .skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
   background: var(--surface);

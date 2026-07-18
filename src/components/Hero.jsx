@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import profile from '../data/profile'
+import stack from '../data/stack'
+import BrandIcon from './icons/BrandIcon'
 
 const roleWords = ['web apps', 'mobile apps', 'games', 'tools', 'calculators']
-const stack = ['JavaScript', 'React', 'React Native', 'HTML/CSS', 'Vite', 'Java', 'Networking']
 
 const svg = (paths) => (
   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -122,7 +123,10 @@ function Hero() {
           <div className="marquee">
             <div className="marquee-track">
               {[...stack, ...stack].map((s, idx) => (
-                <span className="chip" key={idx}>{s}</span>
+                <span className="chip" key={idx}>
+                  {s.slug && <BrandIcon slug={s.slug} size={13} />}
+                  {s.label}
+                </span>
               ))}
             </div>
           </div>

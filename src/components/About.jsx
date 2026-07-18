@@ -1,8 +1,9 @@
 import { motion } from 'motion/react'
 import profile from '../data/profile'
+import stack from '../data/stack'
+import BrandIcon from './icons/BrandIcon'
 import { riseItem } from './motionPresets'
 
-const hardSkills = ['JavaScript', 'React', 'React Native', 'HTML/CSS', 'Vite', 'Java', 'Networking', 'AutoCAD']
 const softSkills = ['Problem solving', 'Self-teaching', 'Attention to detail', 'Communication']
 
 function About() {
@@ -60,8 +61,11 @@ function About() {
         <h3 className="about-subtitle">Skills</h3>
         <p className="about-skill-label mono">hard skills</p>
         <div className="skill-tags">
-          {hardSkills.map((s) => (
-            <span className="skill-tag" key={s}>{s}</span>
+          {stack.map((s) => (
+            <span className="skill-tag" key={s.label}>
+              {s.slug && <BrandIcon slug={s.slug} size={14} />}
+              {s.label}
+            </span>
           ))}
         </div>
         <p className="about-skill-label mono">soft skills</p>
