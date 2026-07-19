@@ -107,6 +107,24 @@ const projects = [
       repo: 'https://github.com/Autumn-mizaki/Nestly',
     },
   },
+  {
+    id: 'lifehub',
+    title: 'LifeHub',
+    role: 'Solo build — mobile app & design system',
+    scope: 'React Native / Expo, TypeScript, local SQLite',
+    problem:
+      'My tasks, calendar, and daily to-dos were scattered across generic productivity apps that all look and animate the same way — I wanted one calm, private, on-device app for the small stuff, with a visual identity that actually felt considered rather than templated.',
+    solution:
+      'A Today dashboard, Tasks, and Calendar, backed entirely by local SQLite — no account, no backend, no network calls. The whole interface runs on a from-scratch design system I call "Carbon Ledger": bone-paper surfaces, monospace headers for dates and labels, Georgia serif for task text, and exactly one user-selectable accent color reserved only for "today/overdue" flags — never decorative. Every animation ties back to a literal pen-and-paper metaphor instead of generic fades: finishing a task draws an actual ink strike across the text, and the checkbox gets a hand-drawn tick rather than a filled checkmark.',
+    results:
+      'The full design system (Settings with 9 selectable accent themes, onboarding, a date-specific task flow, a light non-gamified daily "nudge", haptic feedback on completion, and an app-icon concept reusing the checkbox tick) is designed and validated in an interactive prototype. The real Expo app is now in active development — data models, SQLite repositories, calendar/reminder logic, and local notifications are being built first, with screens to follow.',
+    tags: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Reanimated'],
+    type: 'soon',
+    frame: 'phone',
+    mobileOnly: true,
+    embedSrc: '',
+    links: { live: '', repo: '' },
+  },
 ]
 
 export default projects
