@@ -4,15 +4,17 @@ import { riseItem, hoverLift } from './motionPresets'
 
 // A single case-study card used on the Projects page.
 // `type: 'live'` gets an accent status + a "Try it live" link to the Playground.
+// `type: 'external'` gets the same accent "live" status + a "Visit site" link straight to the deployed app.
 // `type: 'download'` gets a status + a "Download" link (native apps, can't embed).
 // `type: 'soon'` renders dimmed with a dashed border.
 function ProjectCard({ project }) {
   const isLive = project.type === 'live'
+  const isExternal = project.type === 'external'
   const isDownload = project.type === 'download'
-  const isSoon = !isLive && !isDownload
+  const isSoon = project.type === 'soon'
 
-  const statusClass = isLive ? 'status-on' : isDownload ? 'status-download' : 'status-progress'
-  const statusLabel = isLive ? 'live' : isDownload ? 'downloadable' : 'in progress'
+  const statusClass = isLive || isExternal ? 'status-on' : isDownload ? 'status-download' : 'status-progress'
+  const statusLabel = isLive || isExternal ? 'live' : isDownload ? 'downloadable' : 'in progress'
 
   return (
     <motion.article
@@ -58,6 +60,11 @@ function ProjectCard({ project }) {
             <Link to="/playground" className="btn btn-accent">
               Try it live →
             </Link>
+          )}
+          {isExternal && project.links?.live && (
+            <a className="btn btn-accent" href={project.links.live} target="_blank" rel="noreferrer">
+              Visit site →
+            </a>
           )}
           {isDownload && project.downloadUrl && (
             <a className="btn btn-accent" href={project.downloadUrl} target="_blank" rel="noreferrer">

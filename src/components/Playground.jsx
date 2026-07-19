@@ -5,7 +5,7 @@ import { riseItem } from './motionPresets'
 
 function Playground() {
   const live = projects.filter((p) => p.type === 'live')
-  const soon = projects.filter((p) => p.type !== 'live' && p.type !== 'download')
+  const soon = projects.filter((p) => p.type === 'soon')
   const downloadable = projects.filter((p) => p.type === 'download')
 
   return (

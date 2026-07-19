@@ -7,6 +7,11 @@
 //                public/demos/<id>/ first — point at index.html explicitly,
 //                a bare directory URL gets caught by the SPA router and
 //                loads this site instead of the demo).
+//   'external' — live and deployed, but not embeddable in an iframe (has its
+//                own backend/domain). Requires `links.live`. Shows the same
+//                "live" status as `'live'`, but its Projects-page CTA links
+//                out directly instead of to /playground. Never appears on
+//                the Playground page.
 //   'download' — a native app that can't run in a browser iframe. Requires
 //                `downloadUrl` (an EAS build page, APK link, or store listing).
 //   'soon'     — not built/shippable yet, no link.
@@ -82,7 +87,25 @@ const projects = [
     frame: 'phone',
     mobileOnly: true,
     downloadUrl: 'https://expo.dev/accounts/alyazzxd/projects/GymTracker/builds/c6e1d079-f7c5-4725-bb4a-6c0926834c4b',
-    links: { live: '', repo: '' },
+    links: { live: '', repo: 'https://github.com/Autumn-mizaki/GymTracker' },
+  },
+  {
+    id: 'nestly',
+    title: 'Nestly',
+    role: 'Solo build — full-stack',
+    scope: 'React, Node/Express, PostgreSQL (Prisma + Supabase)',
+    problem:
+      'I wanted to move past static demos and build something with a real backend and database — not a portfolio piece pretending to be a product.',
+    solution:
+      'An Airbnb-style lodging platform: animated landing page, listing search with location/price/guest filters, a grid/map toggle (Leaflet), and listing detail pages — backed by a real Postgres database via a separate Express + Prisma API.',
+    results:
+      'Live end-to-end on real infrastructure: a Vite/React frontend on Vercel talking to a Node/Express + Prisma API on Render, seeded with real listing data in Supabase Postgres.',
+    tags: ['React', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Leaflet'],
+    type: 'external',
+    links: {
+      live: 'https://nestly-gold.vercel.app',
+      repo: 'https://github.com/Autumn-mizaki/Nestly',
+    },
   },
 ]
 
